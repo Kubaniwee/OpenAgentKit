@@ -1,7 +1,31 @@
-__init__.py
-agent.py
-memory.py
-providers.py
-tools.py
-prompts.py
-utils.py
+class Agent:
+    def __init__(self):
+        self.history = []
+
+    def chat(self, message: str):
+        self.history.append(message)
+        return f"Received: {message}"
+class Memory:
+    def __init__(self):
+        self.messages = []
+
+    def add(self, role, content):
+        self.messages.append({
+            "role": role,
+            "content": content,
+        })
+
+    def clear(self):
+        self.messages.clear()
+class Provider:
+    def generate(self, prompt):
+        raise NotImplementedError
+class Provider:
+    def generate(self, prompt):
+        raise NotImplementedError
+class Tool:
+    def run(self, data):
+        return data
+SYSTEM_PROMPT = "You are a helpful AI assistant."
+def chunk_text(text, size=500):
+    return [text[i:i + size] for i in range(0, len(text), size)]
